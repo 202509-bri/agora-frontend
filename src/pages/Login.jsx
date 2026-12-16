@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:4000').trim().replace(/\/$/, '');
 
 const ESPECIALIDADES_CBTIS = [
   "Programación",
@@ -152,11 +152,9 @@ export default function Login() {
       localStorage.setItem("agora_token", authData.token);
       localStorage.setItem("agora_usuario", JSON.stringify(authData.usuario));
       navigate("/dashboard");
-    } catch {
-      setError(
-        "No se pudo conectar con el servidor (puerto 4000). Verifica que el backend esté encendido."
-      );
-    } finally {
+    } catch (err) {
+  setError(`No se pudo conectar con el servidor (${API_URL}): ${err.message}`);
+} finally {
       setCargando(false);
     }
   };

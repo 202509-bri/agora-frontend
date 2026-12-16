@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import { QRCodeSVG } from "qrcode.react";
 import { Html5Qrcode } from "html5-qrcode";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000/";
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
 const FORMATOS_PERMITIDOS = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
 const MAX_MB = 5;
 
